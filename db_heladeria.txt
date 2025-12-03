@@ -1,0 +1,140 @@
+CREATE DATABASE IF NOT EXISTS db_heladeria;
+USE db_heladeria;
+
+-- ==============================
+-- TABLA: ROLES
+-- ==============================
+CREATE TABLE rol (
+    id_rolPK INT AUTO_INCREMENT PRIMARY KEY,
+    nom_rol VARCHAR(30) NOT NULL
+);
+
+-- ==============================
+-- TABLA: USUARIO
+-- ==============================
+CREATE TABLE usuario (
+    id_usPK INT AUTO_INCREMENT PRIMARY KEY,
+    nom_us VARCHAR(50) NOT NULL,
+    ape_us VARCHAR(50) NOT NULL,
+    corr_us VARCHAR(50) NOT NULL UNIQUE,
+    contrasena_us VARCHAR(50) NOT NULL,
+    tel_us BIGINT,
+    id_rolFK INT NOT NULL
+);
+
+-- ==============================
+-- TABLA: DISTRIBUIDOR
+-- ==============================
+CREATE TABLE distribuidor (
+    id_disPK INT AUTO_INCREMENT PRIMARY KEY,
+    nom_dis VARCHAR(50) NOT NULL
+);
+
+-- ==============================
+-- TABLA: TIPO PRODUCTO
+-- ==============================
+CREATE TABLE tipo_prod (
+    id_tipoprodPK INT AUTO_INCREMENT PRIMARY KEY,
+    nom_tipoprod VARCHAR(50) NOT NULL
+);
+
+-- ==============================
+-- TABLA: PRODUCTO
+-- ==============================
+CREATE TABLE producto (
+    id_prodPK INT AUTO_INCREMENT PRIMARY KEY,
+    nom_prod VARCHAR(50) NOT NULL,
+    pre_prod INT NOT NULL,
+    id_disFK INT NOT NULL,
+    id_tipoprodFK INT NOT NULL
+);
+
+-- ==============================
+-- INSERTS
+-- ==============================
+
+-- ROLES
+INSERT INTO rol (nom_rol) VALUES
+('admin'),
+('empleado'),
+('cliente');
+
+-- USUARIOS
+INSERT INTO usuario (nom_us, ape_us, corr_us, contrasena_us, tel_us, id_rolFK) VALUES
+('Carlos', 'Ramirez', 'carlos@gmail.com', 'admin123', 3115558899, 1),
+('Juliana', 'Diaz', 'juliana@gmail.com', 'empleado123', 3207788991, 2),
+('Sofia', 'Londoño', 'sofia@gmail.com', 'cliente123', 3025566778, 3),
+('Mateo', 'Vargas', 'mateo@gmail.com', 'cliente123', 3019988776, 3),
+('Erika', 'Mendoza', 'erika@gmail.com', 'empleado123', 3123344556, 2);
+
+-- DISTRIBUIDORES
+INSERT INTO distribuidor (nom_dis) VALUES
+('CremHelado'),
+('Colombina');
+
+-- TIPOS DE PRODUCTO
+INSERT INTO tipo_prod (nom_tipoprod) VALUES
+('Paleta'),
+('Cono'),
+('Pote'),
+('Tarro'),
+('Galleta');
+
+-- ==============================
+-- 10 PRODUCTOS CREMHELADO
+-- ==============================
+INSERT INTO producto (nom_prod, pre_prod, id_disFK, id_tipoprodFK) VALUES
+('Paleta Aloha Limón', 2000, 1, 1),
+('Paleta Aloha Naranja', 2000, 1, 1),
+('Helado Artesanal Mora', 3200, 1, 1),
+('Helado Artesanal Tres Leches', 3200, 1, 1),
+('Paleta Tosh Fresa', 3200, 1, 1),
+('Paleta Tosh Piña', 3200, 1, 1),
+('Paleta JET Vainilla Chocolate', 4500, 1, 1),
+('Paleta Tosh Pasión', 3700, 1, 1),
+('Cono Chococono', 3200, 1, 2),
+('Vaso GOLD Vainilla Selecta 1L', 38900, 1, 3),
+('Vaso GOLD Chocolate Fondue 1L', 41900, 1, 3),
+('Vaso GOLD Macadamia Placer 1L', 41900, 1, 3),
+('Tarro Vainilla 10L', 84900, 1, 3),
+('Tarro Capuccino 10L', 84900, 1, 3),
+('Tarro Brownie & Cookies 10L', 84900, 1, 3);
+
+-- ==============================
+-- 10 PRODUCTOS COLOMBINA
+-- ==============================
+
+INSERT INTO producto (nom_prod, pre_prod, id_disFK, id_tipoprodFK) VALUES
+('Paleta BON BON BUM', 2200, 2, 1),
+('Paleta SNAKE', 2200, 2, 1),
+('Paleta Fruly Fresa', 2000, 2, 1),
+('Paleta Fruly Limon', 2000, 2, 1),
+('Cono Chocoramo', 2500, 2, 2),
+('Cono Nucita', 2500, 2, 2),
+('Cono Mega Chocomani', 2500, 2, 2),
+('Galleta MUUU Vainilla', 2200, 2, 4),
+('Galleta NUCITA ChocoVainilla', 2200, 2, 4),
+('Galleta Colombina Cookies & Cream', 2200, 2, 4),
+('Galleta Colombina Frutos Rojos', 2200, 2, 4),
+('Tarro BON BON BUM 300g', 17900, 2, 3),
+('Tarro Chocoramo 300g', 17900, 2, 3),
+('Tarro COFFEE DELIGHT 300g', 17900, 2, 3);
+
+-- ===========================================================
+-- FOREIGN KEYS
+-- ===========================================================
+
+-- USUARIO → ROL
+ALTER TABLE usuario 
+ADD CONSTRAINT fk_usuario_rol
+FOREIGN KEY (id_rolFK) REFERENCES rol(id_rolPK);
+
+-- PRODUCTO → DISTRIBUIDOR
+ALTER TABLE producto 
+ADD CONSTRAINT fk_producto_distribuidor
+FOREIGN KEY (id_disFK) REFERENCES distribuidor(id_disPK);
+
+-- PRODUCTO → TIPO PRODUCTO
+ALTER TABLE producto 
+ADD CONSTRAINT fk_producto_tipoprod
+FOREIGN KEY (id_tipoprodFK) REFERENCES tipo_prod(id_tipoprodPK);

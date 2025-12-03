@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del Cliente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-pink-300 to-yellow-200 min-h-screen">
+
+    <!-- NAV -->
+    <header class="bg-white/60 backdrop-blur-md shadow-md p-5 flex justify-between items-center">
+        <h2 class="text-2xl font-bold">Helados Jean - Cliente</h2>
+        <nav class="flex gap-6 text-lg font-semibold">
+            <a href="#" class="hover:underline">Mi Perfil</a>
+            <a href="#" class="hover:underline">Mis Pedidos</a>
+            <a href="#" class="hover:underline">Cerrar Sesión</a>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO -->
+    <div class="p-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <div class="bg-white/50 backdrop-blur-md p-6 rounded-2xl shadow-xl">
+            <h3 class="text-xl font-bold mb-4">Realizar Pedido</h3>
+            <p class="text-gray-700">Haz un nuevo pedido desde el catálogo disponible.</p>
+        </div>
+
+        <div class="bg-white/50 backdrop-blur-md p-6 rounded-2xl shadow-xl">
+            <h3 class="text-xl font-bold mb-4">Historial</h3>
+            <p class="text-gray-700">Consulta tus pedidos pasados.</p>
+        </div>
+
+        <div class="bg-white/50 backdrop-blur-md p-6 rounded-2xl shadow-xl">
+            <h3 class="text-xl font-bold mb-4">Perfil</h3>
+            <p class="text-gray-700">Edita tu información personal.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
