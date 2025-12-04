@@ -12,6 +12,6 @@ class EventServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        //
+        // metodo de laravel tipo void para uso en illuminate NO BORRAR
     }
 }

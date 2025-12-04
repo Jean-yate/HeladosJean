@@ -5,17 +5,15 @@ body {
     padding: 0;
     height: 100vh;
     font-family: 'Silkscreen';
-    cursor: url("{{asset('cursormar.png)}}"), auto ;
 }
 
 img {
     width: 40%;
-
 }
 
 .container {
     display: flex;
-    height: 100uvh;
+    height: 100vh;
     flex-direction: column;
     gap: 30px;
     align-items: center;
